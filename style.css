@@ -1,0 +1,22 @@
+table{
+    border: 5px solid black;
+    font-size: large;
+}
+td{
+    border: 2px solid black;
+    padding: .5rem;
+}
+#error, #outStock0, #outStock1, #outStock2, #outStock3, #outStock4, #outStock5, #outStock6, #outStock7, #outStock8, #outStock9{
+    color: red;
+}
+button{
+    display: inline;
+}
+textarea{
+    width: 20rem;
+    height: 10rem;
+}
+body{
+    justify-content: center;
+    background-color: wheat;
+}

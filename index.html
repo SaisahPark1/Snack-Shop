@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snack Shop</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="search">
+        <p>Search for a snack:</p>
+        <input type="text" name="searchbar" id="searchbar">
+        <button onclick=search()>SEARCH</button>
+        <p id="error"></p>
+    </div>
+    <div class="chart">
+        <table>
+            <tr>
+                <th>
+                    Name
+                    <span><button id="nameSort" onclick=sortName()></button></span>
+                </th>
+                <th>Category</th>
+                <th>
+                    Price
+                    <button id="priceSort" onclick=sortPrice()></button>
+                </th>
+                <th>
+                    In Stock
+                    <button id="inStockSort" onclick=sortInStock()></button>
+                </th>
+                <th>Purchase</th>
+                <th>Remove</th>
+            </tr>
+            <tr>
+                <td id="name1"></td>
+                <td id="category1"></td>
+                <td id="price1"></td>
+                <td id="stock1"></td>
+                <td><button id="buy0" onclick=addToCart(0)>ADD TO CART</button><p id="outStock0"></p></td>
+                <td><button id="remove0" onclick=takeFromList(0)>REMOVE</button></td>
+
+            </tr>
+            <tr>
+                <td id="name2"></td>
+                <td id="category2"></td>
+                <td id="price2"></td>
+                <td id="stock2"></td>
+                <td><button id="buy1" onclick=addToCart(1)>ADD TO CART</button><p id="outStock1"></p></td>
+                <td><button id="remove1" onclick=takeFromList(1)>REMOVE</button></td>
+            </tr>
+            <tr>
+                <td id="name3"></td>
+                <td id="category3"></td>
+                <td id="price3"></td>
+                <td id="stock3"></td>
+                <td><button id="buy2" onclick=addToCart(2)>ADD TO CART</button><p id="outStock2"></p></td>
+                <td><button id="remove2" onclick=takeFromList(2)>REMOVE</button></td>
+            </tr>
+            <tr>
+                <td id="name4"></td>
+                <td id="category4"></td>
+                <td id="price4"></td>
+                <td id="stock4"></td>
+                <td><button id="buy3" onclick=addToCart(3)>ADD TO CART</button><p id="outStock3"></p></td>
+                <td><button id="remove3" onclick=takeFromList(3)>REMOVE</button></td>
+            </tr>
+            <tr>
+                <td id="name5"></td>
+                <td id="category5"></td>
+                <td id="price5"></td>
+                <td id="stock5"></td>
+                <td><button id="buy4" onclick=addToCart(4)>ADD TO CART</button><p id="outStock4"></p></td>
+                <td><button id="remove4" onclick=takeFromList(4)>REMOVE</button></td>
+            </tr>
+            <tr>
+                <td id="name6"></td>
+                <td id="category6"></td>
+                <td id="price6"></td>
+                <td id="stock6"></td>
+                <td><button id="buy5" onclick=addToCart(5)>ADD TO CART</button><p id="outStock5"></p></td>
+                <td><button id="remove5" onclick=takeFromList(5)>REMOVE</button></td>
+            </tr>
+            <tr>
+                <td id="name7"></td>
+                <td id="category7"></td>
+                <td id="price7"></td>
+                <td id="stock7"></td>
+                <td><button id="buy6" onclick=addToCart(6)>ADD TO CART</button><p id="outStock6"></p></td>
+                <td><button id="remove6" onclick=takeFromList(6)>REMOVE</button></td>
+            </tr>
+            <tr>
+                <td id="name8"></td>
+                <td id="category8"></td>
+                <td id="price8"></td>
+                <td id="stock8"></td>
+                <td><button id="buy7" onclick=addToCart(7)>ADD TO CART</button><p id="outStock7"></p></td>
+                <td><button id="remove7" onclick=takeFromList(7)>REMOVE</button></td>
+            </tr>
+            <tr>
+                <td id="name9"></td>
+                <td id="category9"></td>
+                <td id="price9"></td>
+                <td id="stock9"></td>
+                <td><button id="buy8" onclick=addToCart(8)>ADD TO CART</button><p id="outStock8"></p></td>
+                <td><button id="remove8" onclick=takeFromList(8)>REMOVE</button></td>
+            </tr>
+            <tr>
+                <td id="name10"></td>
+                <td id="category10"></td>
+                <td id="price10"></td>
+                <td id="stock10"></td>
+                <td><button id="buy9" onclick=addToCart(9)>ADD TO CART</button><p id="outStock9"></p></td>
+                <td><button id="remove9" onclick=takeFromList(9)>REMOVE</button></td>
+            </tr>
+        </table>
+    </div>
+    <button onclick=addToList()>ADD</button>
+    <h1>YOUR SHOPPING LIST:</h1>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Remove</th>
+        </tr>
+        <tr>
+            <td id="cartname1"></td>
+            <td id="cartprice1"></td>
+            <td id="cartquantity1"></td>
+            <td><button id="cartremove0" onclick=takeFromCart(0)>REMOVE</button></td>
+
+        </tr>
+        <tr>
+            <td id="cartname2"></td>
+            <td id="cartprice2"></td>
+            <td id="cartquantity2"></td>
+            <td><button id="cartremove1" onclick=takeFromCart(1)>REMOVE</button></td>
+        </tr>
+        <tr>
+            <td id="cartname3"></td>
+            <td id="cartprice3"></td>
+            <td id="cartquantity3"></td>
+            <td><button id="cartremove2" onclick=takeFromCart(2)>REMOVE</button></td>
+        </tr>
+        <tr>
+            <td id="cartname4"></td>
+            <td id="cartprice4"></td>
+            <td id="cartquantity4"></td>
+            <td><button id="cartremove3" onclick=takeFromCart(3)>REMOVE</button></td>
+        </tr>
+        <tr>
+            <td id="cartname5"></td>
+            <td id="cartprice5"></td>
+            <td id="cartquantity5"></td>
+            <td><button id="cartremove4" onclick=takeFromCart(4)>REMOVE</button></td>
+        </tr>
+        <tr>
+            <td id="cartname6"></td>
+            <td id="cartprice6"></td>
+            <td id="cartquantity6"></td>
+            <td><button id="cartremove5" onclick=takeFromCart(5)>REMOVE</button></td>
+        </tr>
+        <tr>
+            <td id="cartname7"></td>
+            <td id="cartprice7"></td>
+            <td id="cartquantity7"></td>
+            <td><button id="cartremove6" onclick=takeFromCart(6)>REMOVE</button></td>
+        </tr>
+        <tr>
+            <td id="cartname8"></td>
+            <td id="cartprice8"></td>
+            <td id="cartquantity8"></td>
+            <td><button id="cartremove7" onclick=takeFromCart(7)>REMOVE</button></td>
+        </tr>
+        <tr>
+            <td id="cartname9"></td>
+            <td id="cartprice9"></td>
+            <td id="cartquantity9"></td>
+            <td><button id="cartremove8" onclick=takeFromCart(8)>REMOVE</button></td>
+        </tr>
+        <tr>
+            <td id="cartname10"></td>
+            <td id="cartprice10"></td>
+            <td id="cartquantity10"></td>
+            <td><button id="cartremove9" onclick=takeFromCart(9)>REMOVE</button></td>
+        </tr>
+    </table>
+    <h2>You are purchasing:</h2>
+    <h3 id="purchaseList"></h3>
+    <textarea name="area" id="stringCartAdd" placeholder="Type in what you would like to purchase. Example: Chips, Soda, Fruit, Pretzels"></textarea>
+    <button type="submit" onclick=stringCartAdd()>SUBMIT TEXT</button>
+    <br>
+    <span>Your Total:</span>
+    <span id="total"></span>
+    <button onclick=purchase()>PURCHASE</button>
+    <script src="./script.js"></script>
+</body>
